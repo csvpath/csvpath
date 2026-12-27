@@ -31,17 +31,11 @@ class ExpressionUtility:
 
     @classmethod
     def _numeric_string(self, i) -> str:
-        s = f"{i}"
-        s = s[len(s) - 1]
-        si = int(s)
-        if abs(si) == 1:
-            return f"{i}st"
-        elif abs(si) == 2:
-            return f"{i}nd"
-        elif abs(si) == 3:
-            return f"{i}rd"
-        else:
+        n = abs(int(i))
+        if 11 <= n % 100 <= 13:
             return f"{i}th"
+        suffix = {1: "st", 2: "nd", 3: "rd"}.get(n % 10, "th")
+        return f"{i}{suffix}"
 
     #
     # this uses to_bool so it will translate "true" to True.

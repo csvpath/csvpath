@@ -442,12 +442,15 @@ class TestCsvPathExpressionUtil(unittest.TestCase):
         assert ExpressionUtility._numeric_string(3) == "3rd"
         assert ExpressionUtility._numeric_string(4) == "4th"
         assert ExpressionUtility._numeric_string(21) == "21st"
-        # note: this implementation looks only at the last digit, so 11/12/13
-        # come out as "11st"/"12nd"/"13rd" rather than the grammatically
-        # correct "11th"/"12th"/"13th" -- documenting actual behavior
-        assert ExpressionUtility._numeric_string(11) == "11st"
-        assert ExpressionUtility._numeric_string(12) == "12nd"
-        assert ExpressionUtility._numeric_string(13) == "13rd"
+        assert ExpressionUtility._numeric_string(11) == "11th"
+        assert ExpressionUtility._numeric_string(12) == "12th"
+        assert ExpressionUtility._numeric_string(13) == "13th"
+        assert ExpressionUtility._numeric_string(111) == "111th"
+        assert ExpressionUtility._numeric_string(112) == "112th"
+        assert ExpressionUtility._numeric_string(113) == "113th"
+        assert ExpressionUtility._numeric_string(121) == "121st"
+        assert ExpressionUtility._numeric_string(122) == "122nd"
+        assert ExpressionUtility._numeric_string(123) == "123rd"
 
     def test_csvpath_exp_util_get_name_and_qualifiers_simple(self):
         name, quals = ExpressionUtility.get_name_and_qualifiers("plain")
